@@ -353,6 +353,31 @@
       throw new Error("Unable to load inventory");
     }
 
+    const data = await response.json();
+
+    items = data.map(row => ({
+      id: "MAT-" + String(row.item_id).padStart(3, "0"),
+      name: row.item_name,
+      category: row.category,
+      qty: Number(row.quantity),
+      unit: row.unit,
+      reorder: Number(row.reorder_level),
+      location: row.location,
+      reusable: row.use_type === "Reusable"
+    }));
+
+    fillIssueItems();
+    renderInventory();
+
+    if (loggedInUser) showPage();
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById("inventoryBody").innerHTML =
+      '<tr><td colspan="8">Could not load inventory. Check that the backend is running.</td></tr>';
+  }
+}
+
     items = await response.json();
 
     fillIssueItems();
