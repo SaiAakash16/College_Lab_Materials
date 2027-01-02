@@ -365,25 +365,26 @@
     ];
 
     // reusable: true = can be returned, false = consumed in the experiment
-    const items = [
-      { id: "MAT-001", name: "Beaker 250 ml",         category: "Glassware",         qty: 35,  unit: "pcs",   reorder: 10,  location: "Chemistry Store",  reusable: true },
-      { id: "MAT-002", name: "Sodium chloride",       category: "Chemicals",         qty: 500, unit: "g",     reorder: 100, location: "Chemistry Store",  reusable: false },
-      { id: "MAT-003", name: "Copper wire 1 mm",      category: "Electrical",        qty: 5,   unit: "kg",    reorder: 2,   location: "Electrical Store", reusable: false },
-      { id: "MAT-004", name: "Breadboard",            category: "Electronics",       qty: 25,  unit: "pcs",   reorder: 8,   location: "Electronics Lab",  reusable: true },
-      { id: "MAT-005", name: "Digital multimeter",    category: "Instruments",       qty: 6,   unit: "pcs",   reorder: 2,   location: "Electronics Lab",  reusable: true },
-      { id: "MAT-006", name: "Jumper wire pack",      category: "Electronics",       qty: 3,   unit: "packs", reorder: 5,   location: "Electronics Lab",  reusable: false },
-      { id: "MAT-007", name: "Microscope slides",     category: "Biology",           qty: 0,   unit: "box",   reorder: 2,   location: "Biology Lab",      reusable: false },
-      { id: "MAT-008", name: "Monitor 19 inch",       category: "Computer Hardware", qty: 28,  unit: "pcs",   reorder: 5,   location: "Computer Store",   reusable: true },
-      { id: "MAT-009", name: "Keyboard (USB)",        category: "Peripherals",       qty: 40,  unit: "pcs",   reorder: 10,  location: "Computer Store",   reusable: true },
-      { id: "MAT-010", name: "Optical mouse (USB)",   category: "Peripherals",       qty: 40,  unit: "pcs",   reorder: 10,  location: "Computer Store",   reusable: true },
-      { id: "MAT-011", name: "RAM 8 GB DDR4",         category: "Computer Hardware", qty: 11,  unit: "pcs",   reorder: 3,   location: "Computer Store",   reusable: true },
-      { id: "MAT-012", name: "SSD 256 GB",            category: "Computer Hardware", qty: 8,   unit: "pcs",   reorder: 2,   location: "Computer Store",   reusable: true },
-      { id: "MAT-013", name: "HDMI cable 1.5 m",      category: "Peripherals",       qty: 15,  unit: "pcs",   reorder: 5,   location: "Computer Store",   reusable: true },
-      { id: "MAT-014", name: "LAN cable (Cat6) 2 m",  category: "Networking",        qty: 17,  unit: "pcs",   reorder: 10,  location: "Networking Lab",   reusable: true },
-      { id: "MAT-015", name: "Network switch 8-port", category: "Networking",        qty: 2,   unit: "pcs",   reorder: 1,   location: "Networking Lab",   reusable: true },
-      { id: "MAT-016", name: "USB pen drive 16 GB",   category: "Peripherals",       qty: 0,   unit: "pcs",   reorder: 5,   location: "Computer Store",   reusable: false }
-    ];
+    let items = [];
+    async function loadItems() {
+  try {
+    const response = await fetch("http://localhost:3000/items");
 
+    if (!response.ok) {
+      throw new Error("Unable to load inventory");
+    }
+
+    items = await response.json();
+
+    fillIssueItems();
+    renderInventory();
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById("inventoryBody").innerHTML =
+      '<tr><td colspan="8">Could not load inventory. Check that the backend is running.</td></tr>';
+  }
+}
     // Sample past issues so the usage graphs have data on first open
     const issues = [
       { issueId: "ISS-002", itemId: "MAT-011", itemName: "RAM 8 GB DDR4",     unit: "pcs", qty: 1, classroom: "Room 101", faculty: "Dr. Rao",     issueDate: "2026-10-20", issuedBy: "Mr. Sharma (Store In-charge)", reusable: true,  status: "Returned" },
@@ -724,7 +725,7 @@
     }
 
     fillCategoryControls();
-    fillIssueItems();
+    loadItems();
     document.getElementById("issueDate").value = todayIso();
     updateIssuePreview();
   </script>
