@@ -378,17 +378,6 @@
   }
 }
 
-    items = await response.json();
-
-    fillIssueItems();
-    renderInventory();
-
-  } catch (error) {
-    console.error(error);
-    document.getElementById("inventoryBody").innerHTML =
-      '<tr><td colspan="8">Could not load inventory. Check that the backend is running.</td></tr>';
-  }
-}
     // Sample past issues so the usage graphs have data on first open
     const issues = [
       { issueId: "ISS-002", itemId: "MAT-011", itemName: "RAM 8 GB DDR4",     unit: "pcs", qty: 1, classroom: "Room 101", faculty: "Dr. Rao",     issueDate: "2026-10-20", issuedBy: "Mr. Sharma (Store In-charge)", reusable: true,  status: "Returned" },
