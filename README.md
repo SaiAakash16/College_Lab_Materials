@@ -17,6 +17,7 @@ management system works.
 -   HTML5
 -   CSS3
 -   JavaScript
+-   MySql
 
 ## Features
 
